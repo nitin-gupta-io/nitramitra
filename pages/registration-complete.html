@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #FAEBDD;
+            color: #4E342E;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #6B4F1D;
+        }
+
+        p {
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            margin-right: 10px;
+            background: #6B4F1D;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4E342E;
+        }
+
+    </style>
+    <!-- Enhanced Favicon System -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="16x16 32x32">
+    
+    <!-- PNG favicons for different sizes -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    
+    <!-- SVG favicon for modern browsers -->
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="384x384" href="../favicon/android-chrome-384x384.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="../favicon/safari-pinned-tab.svg" color="#4f46e5">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    
+    <!-- Microsoft Tile -->
+    <meta name="msapplication-TileImage" content="../favicon/mstile-150x150.png">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-config" content="../favicon/browserconfig.xml">
+    
+    <!-- Theme color variations -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)">
+</head>
+
+<body>
+
+    <h1>🎉 Registration Successful!</h1>
+    <p>Your registration details have been submitted successfully.</p>
+    
+    <button onclick="window.location.href='student-marketplace.html'">Back to Registration</button>
+    <button onclick="window.location.href='product-list.html'">Go to Marketplace</button>
+
+
+
+    <!-- Firebase Configuration -->
+    <script type="module" src="../js/firebase-config.js"></script>
+    
+    <!-- Authentication Functions -->
+    <script>
+        // Authentication modal functions
+        function showLoginModal() {
+            window.location.href = './auth.html?tab=login';
+        }
+        
+        function showSignupModal() {
+            window.location.href = './auth.html?tab=signup';
+        }
+        
+        // User menu functions
+        function goToDashboard() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './assignment-tracker.html';
+            }
+        }
+        
+        function goToProfile() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './profile.html';
+            }
+        }
+        
+        async function logout() {
+            if (window.firebase && window.firebase.authFunctions) {
+                try {
+                    await window.firebase.authFunctions.signOut();
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gateway Papers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="paper.css">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/team-styles.css">
+
+    
+    
+    
+    
+    
+    
+    
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/scroll-indicator.css" />
+    <!-- Floating Sidebar CSS -->
+    <link rel="stylesheet" href="../css/floating-sidebar.css">
+    <!-- Enhanced Favicon System -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="16x16 32x32">
+    
+    <!-- PNG favicons for different sizes -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    
+    <!-- SVG favicon for modern browsers -->
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="384x384" href="../favicon/android-chrome-384x384.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="../favicon/safari-pinned-tab.svg" color="#4f46e5">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    
+    <!-- Microsoft Tile -->
+    <meta name="msapplication-TileImage" content="../favicon/mstile-150x150.png">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-config" content="../favicon/browserconfig.xml">
+    
+    <!-- Theme color variations -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)">
+</head>
+
+<body id="onload">
+  <!-- Scroll Progress Indicator -->
+
+
+        <!-- NAVBAR DESIGNING -->
+    <nav>
+        <div class="nav-first">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo"><a href="https://www.nitra.ac.in/">NITra <span id="mitra">MITra</span></a></div>
+        </div>
+        <div class="nav-end">
+            <!-- Authentication Buttons -->
+            <div class="auth-buttons">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <button id="signupBtn" class="auth-btn signup-btn" onclick="showSignupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+                
+                <!-- User Menu (hidden by default) -->
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="dropdown-item" onclick="goToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </button>
+                        <button class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </button>
+                        <button class="dropdown-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+<button id="lang-toggle">
+                हिंदी
+            </button>
+            <img src="../images/moon.png" id="mode" alt="Change mode" title="change mode">
+        </div>
+    </nav>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+    <div class="main">
+
+        <!-- SERVICE DESIGNING -->
+
+
+        <div><a></a><a></a><a></a></div>
+
+        <section class="about " id="about">
+            <h1 class="service-heading">Gateway Notes</h1>
+            <p class="para">
+                The Gateway Notes section on <span>Nitra Mitra</span> provides carefully curated study materials
+                designed to
+                help <span>CSE students</span> at AKTU excel in their academics. Our <span>Gateway Notes</span> cover
+                fundamental topics
+                across various subjects, offering clear and concise explanations that simplify complex concepts.
+                Whether you're just beginning your studies or looking for a quick review, <span>Nitra Mitra</span> has
+                you
+                covered with notes that are easy to understand and highly relevant to your coursework. Access
+                these resources to boost your understanding and academic performance.
+            </p>
+            <h1 class="service-heading" color="black">1st year</h1>
+
+            <div class="about-flex">
+
+
+                <div class="About-card">
+                    <!-- <div class="icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <h2 class="name">Electrical</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1urfOTft7kicBjCMrXsfVzlloPJhGe56S?usp=drive_link"
+                        class="primary-button" id="btn">Electrical</a>
+                </div>
+
+                <div class="About-card">
+
+                    <!--<div class="icon">
+            <i class="fa-solid fa-code"></i>
+            </div>
+            <h2 class="name">Chemistry</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1X09FlsBymd5kUJHM-__NhmZ8Nb_ojS2R?usp=drive_link"
+                        class="primary-button" id="btn">
+                        <obj>Physics</obj>
+                    </a>
+
+                </div>
+                <div class="About-card">
+                    <!--<div class="icon">
+                <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="name">EVS</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1IfLGcTzh22HLTI5MHkCqtk0NAOw_a5Xz?usp=drive_link"
+                        class="primary-button" id="btn">Pps</a>
+                </div>
+
+                <div class="About-card">
+                    <!--<div class="icon">
+        <i class="fa-solid fa-code"></i>
+        </div>
+        <h2 class="name">Mathematics</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1kGOZXX4UYbLRbsWVKGXuY3H3dT9hemlU?usp=drive_link"
+                        class="primary-button" id="btn">Environment</a>
+                </div>
+
+                <div class="About-card">
+                    <!--<div class="icon">
+        <i class="fa-solid fa-code"></i>
+        </div>
+        <h2 class="name">Electronics</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1VOsQo10H5NoEiDtMem9acZBd6dqw4fhb?usp=drive_link"
+                        class="primary-button" id="btn">Mathematics ii</a>
+                </div>
+
+                <div class="About-card">
+                    <!--<div class="icon">
+    <i class="fa-solid fa-code"></i>
+    </div>
+    <h2 class="name">Physics</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1XSZM-zQARrGy_k8r0kznz2L8iGmgEwyx?usp=drive_link"
+                        class="primary-button" id="btn">Electronics</a>
+                </div>
+
+                <div class="About-card">
+                    <!-- <div class="icon">
+        <i class="fa-solid fa-code"></i>
+        </div>
+        <h2 class="name">Soft Skills</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1vUELwGrcQWy_oWP_HXoVVPIdkGnB-cy6?usp=drive_link"
+                        class="primary-button" id="btn">Chemistry</a>
+                </div>
+                <div class="About-card">
+                    <!--<div class="icon">
+            <i class="fa-solid fa-code"></i>
+            </div>
+            <h2 class="name">PPS</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1Vk2OXyYfmFbhNhVSvl9NXzaWdzaSnLz8?usp=drive_link"
+                        class="primary-button" id="btn">Mechanics</a>
+                </div>
+
+                <div class="About-card">
+                    <!--<div class="icon">
+                <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="name">Mechanical</h2>-->
+                    <a href="https://drive.google.com/drive/folders/1ooqJNhEmnBSYCVKQ_wxZpPQw4gB45eCx?usp=drive_link"
+                        class="primary-button" id="btn">Soft Skill</a>
+                </div>
+
+
+            </div>
+
+            <div class="about " id="about">
+                <h1 class="service-heading" color="black">2nd year</h1>
+
+                <div class="about-flex">
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1EtXkoS3JrcK7przabL1zFWTg4-8M_onJ"
+                            class="primary-button" id="btn">COA</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1UlRjBRfUSMYKtbwNCX__C0fYMZXAjw5Q"
+                            class="primary-button" id="btn">DSA</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1aw-7IFB3ZgPoU5NorsK_WqgSVB84s7NE"
+                            class="primary-button" id="btn">Discrete Math</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1vREUvVrRfbytdXEldWn_46DT-RnA4mIo"
+                            class="primary-button" id="btn">Python</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/19qancxPRrBTtko9Eke48zgHTeGt8cNIl"
+                            class="primary-button" id="btn">Tech. Comm.</a>
+                    </div>
+
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1VCxDeh15RgkpDNwGbDGFWfpLufpWaiok?usp=drive_link"
+                            class="primary-button" id="btn">TAFL</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1EPCb00pBgr_fol76C_CngG6FGJsKHcPx?usp=drive_link"
+                            class="primary-button" id="btn">Operating Sys.</a>
+                    </div>
+
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1Fa0mw5yf3duNdQ6XJ7Y9-8I9CDB_uo6D?usp=drive_link"
+                            class="primary-button" id="btn">JAVA</a>
+                    </div>
+
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1G5UuNWz7CdcP27mOys6zNOHH0IKwZ_dZ?usp=drive_link"
+                            class="primary-button" id="btn">Mathematics iv</a>
+                    </div>
+                    <div class="About-card">
+
+                        <a href="https://drive.google.com/drive/folders/1VDBJzLNwzdvJmiAUf_7nL5Wi139PgQaO?usp=drive_link"
+                            class="primary-button" id="btn">Python</a>
+                    </div>
+
+                </div>
+                <div class="about " id="about">
+                    <h1 class="service-heading" color="black">3rd year</h1>
+
+                    <div class="about-flex">
+
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/15vlKth5_uKVct9HOnV30pN3igJUE7YUk"
+                                class="primary-button" id="btn">AI</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/1Or9p3_HXToOBHXo6g1Be8YGKBhQj9Htq"
+                                class="primary-button" id="btn">COI</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/1q1Piz5lnqkRqZ6-OBIUCTUdrwP0wy5eq"
+                                class="primary-button" id="btn">DAA</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/1cp-MdK_o1Ylt-WYa3AZlikiYvCkiLYZ4"
+                                class="primary-button" id="btn">DBMS</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/1AV0AygtnRvtzBFZh5ZtahGtVqeCc4RNM"
+                                class="primary-button" id="btn">OOSD WITH C++</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/1F-M2pJbQa9psV8P8gabnPjca8QPCJ1uA"
+                                class="primary-button" id="btn">Soft Computing</a>
+                        </div>
+                        <div class="About-card">
+
+                            <a href="https://drive.google.com/drive/folders/10UckYfZRZKStjtDUnNvhwBzO271E7VqW"
+                                class="primary-button" id="btn">Web Technology</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1ynYAJk23G0mHPO_a68rLVYM6A1cQWYIf"
+                                class="primary-button" id="btn">BD</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1ykM7Ix9EF9P6VzrS3xDlP7Mwzo1dLU8W"
+                                class="primary-button" id="btn">CD</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1yl835HtCB6gWbkl1oQyj5RwcKT_Q-X46"
+                                class="primary-button" id="btn">CN</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1ypyO3p3s0R7QEZXCx_I5H-ZkvM6H8Epm"
+                                class="primary-button" id="btn">EITK</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1z5bHAsfi5G3N_35gOlUXatL2TKvYkGAk"
+                                class="primary-button" id="btn">FCS</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1z2E3-du2Mp2ZdBwUgsTn7D_mng_8_47C"
+                                class="primary-button" id="btn">ML</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1z12I_1pCfYrUkDSUPaWbtJPxDPypACZ6"
+                                class="primary-button" id="btn">SE</a>
+                        </div>
+                        <div class="About-card">
+                            <a href="https://drive.google.com/drive/folders/1ymP36BHrv3pZBDOSVO1XeGBF5FQanYZx"
+                                class="primary-button" id="btn">SPM</a>
+                        </div>
+
+
+                    </div>
+
+
+
+
+
+
+                    <div class="contribution">
+                        <div class="contri-left">
+                            <h1>Contribute Resources!</h1>
+                            <p>Send us whatever resources you have and contribute to this amazing journey towards
+                                providing
+                                free and organized resources for everyone.
+                            </p>
+                            <a href="https://docs.google.com/forms/d/1rfP7q1RZYZPwqQ8bE3Y7_n2HXtK8HSB6RJOeV864p0w"
+                                class="primary-button">Upload</a>
+                        </div>
+
+
+
+
+
+                    </div>
+                    <p></p>
+                    <div style="text-align: center;">
+                        <h4 color="white">Total Visitors</h4>
+                        <script type="text/javascript"></script>
+                        <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1204905/t/13"></script>
+                     </div>
+                    <p></p>
+        </section>
+
+
+        <!-- ABOUT DESIGNING -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+    <!-- TEAM SECTION (standardized) -->
+    <div id="team-section"></div>
+
+    <script src="../js/team-script.js"></script>
+    <footer class="footer-section">
+        <div class="container">
+            <h1 class="contact-heading">Contact Us</h1>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <a href="https://wa.me/919999999999" target="_blank" class="contact-link">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Whatsapp Community</span>
+                        <p>Nitra Mitra</p>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="mailto:nitramitra@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                        <p>nitramitra@gmail.com</p>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.google.com/maps?q=Sanjay+Nagar,+Ghaziabad" target="_blank"
+                        class="contact-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Address</span>
+                        <p>Sanjay Nagar, Ghaziabad, India</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="social-media">
+                <a href="https://youtube.com/@my.vlog_spot" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/in/vaibhavbabele" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/my_vlog.spot/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <div class="footer-links">
+                <a href="./privacy.html">Privacy Policy</a> |
+                <a href="./terms.html">Terms & Conditions</a> |
+                <a href="./contact.html">Contact</a> |
+                <a href="pr-contribution/pr-contributors.html">Contributors</a>
+            </div>
+
+            <p class="copyright">
+                &copy; <span id="year"></span> 2025 Nitra Mitra. All Rights Reserved.
+            </p>
+        </div>
+
+
+    </footer>
+
+
+
+
+<!-- WEBSITE DESIGNING END -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+
+    var Typed = new Typed(".greeting", {
+
+        strings: ["Welcome!! nitra students"],
+        typeSpeed: 150,
+        backspeed: 150,
+        loop: true,
+        showCursor: false
+    })
+
+
+</script>
+<script src="../index.js">
+</script>
+<!-- Google Translate -->
+<div id="google_translate_element" style="display:none;"></div>
+
+<script src="../language.js"></script>
+
+  <!-- Scroll features -->
+
+  <!-- Scroll features -->
+    <script src="../js/scroll-indicator.js"></script>
+    <!-- Floating Sidebar JavaScript -->
+    <script src="../js/sidebar.js"></script>
+    <!-- Inject modern footer -->
+    <script src="../js/footer.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script type="module" src="../js/firebase-config.js"></script>
+    
+    <!-- Authentication Functions -->
+    <script>
+        // Authentication modal functions
+        function showLoginModal() {
+            window.location.href = './auth.html?tab=login';
+        }
+        
+        function showSignupModal() {
+            window.location.href = './auth.html?tab=signup';
+        }
+        
+        // User menu functions
+        function goToDashboard() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './assignment-tracker.html';
+            }
+        }
+        
+        function goToProfile() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './profile.html';
+            }
+        }
+        
+        async function logout() {
+            if (window.firebase && window.firebase.authFunctions) {
+                try {
+                    await window.firebase.authFunctions.signOut();
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+        }
+    </script>
+</body></html>
+

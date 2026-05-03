@@ -1,0 +1,934 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!---google adsense --->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1013609987989002"
+     crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZP9NSCWF5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WZP9NSCWF5');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>API Tester - Nitra Mitra</title>
+    <title>Test Page</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="floating-button.css">
+
+    
+    
+    
+    
+    
+    
+    
+    <!-- Team styles (standardized) -->
+    <link rel="stylesheet" href="../css/team-styles.css">
+
+
+    <style>
+        /* Test-specific styles using existing theme variables */
+        .test-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .test-card {
+            background: var(--white-4345);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .test-card {
+            background: var(--bg-shade);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(210, 191, 128, 0.2);
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .test-header {
+            color: var(--accent-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .endpoint-badge {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-dark));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(210, 191, 128, 0.3);
+        }
+
+        .test-result {
+            background: var(--bg-shade);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            max-height: 500px;
+            overflow-y: auto;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-text-color);
+        }
+        
+        .dark-mode .test-result {
+            background: #333;
+            border-color: #555;
+        }
+
+        .success {
+            border-left: 6px solid #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .error {
+            border-left: 6px solid #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .loading {
+            border-left: 6px solid #ffc107;
+            background: rgba(255, 193, 7, 0.1);
+        }
+
+        .file-drop-zone {
+            border: 3px dashed var(--accent-color);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            background: var(--bg-shade);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: var(--primary-text-color);
+        }
+        
+        .dark-mode .file-drop-zone {
+            background: #333;
+        }
+
+        .file-drop-zone:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .file-drop-zone.dragover {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+
+        .test-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-dark));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 15px rgba(210, 191, 128, 0.3);
+        }
+
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(210, 191, 128, 0.4);
+        }
+
+        .test-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .text-area {
+            width: 100%;
+            min-height: 150px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            background: var(--white-4345);
+            color: var(--primary-text-color);
+            transition: border-color 0.3s ease;
+        }
+        
+        .dark-mode .text-area {
+            background: #444;
+            border-color: #555;
+        }
+        
+        .text-area:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(210, 191, 128, 0.3);
+        }
+
+        .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.75rem;
+            background: var(--white-4345);
+            color: var(--primary-text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .dark-mode .form-select {
+            background: #444;
+            border-color: #555;
+        }
+        
+        .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(210, 191, 128, 0.3);
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .alert-info {
+            background: rgba(210, 191, 128, 0.2);
+            color: var(--accent-color-dark);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .api-description {
+            color: var(--secondary-text-color);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .dark-mode .api-description {
+            color: var(--placeholder-color);
+        }
+
+        pre {
+            background: var(--bg-shade);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-text-color);
+        }
+        
+        .dark-mode pre {
+            background: #333;
+            border-color: #555;
+        }
+
+        .summary-content {
+            background: var(--white-4345);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            line-height: 1.6;
+            color: var(--primary-text-color);
+        }
+        
+        .dark-mode .summary-content {
+            background: #333;
+        }
+
+        .btn-outline-danger {
+            border: 2px solid #dc3545;
+            color: #dc3545;
+            background: transparent;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-danger:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .spinner-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Test section styling */
+        .test-section {
+            padding: 2rem 0;
+            min-height: 80vh;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .test-container {
+                padding: 1rem;
+            }
+
+            .test-card {
+                padding: 1.5rem;
+            }
+
+            .file-drop-zone {
+                padding: 2rem;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/scroll-indicator.css" />
+    <!-- Floating Sidebar CSS -->
+    <link rel="stylesheet" href="../css/floating-sidebar.css">
+    <!-- Enhanced Favicon System -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="16x16 32x32">
+    
+    <!-- PNG favicons for different sizes -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    
+    <!-- SVG favicon for modern browsers -->
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="384x384" href="../favicon/android-chrome-384x384.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="../favicon/safari-pinned-tab.svg" color="#4f46e5">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    
+    <!-- Microsoft Tile -->
+    <meta name="msapplication-TileImage" content="../favicon/mstile-150x150.png">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-config" content="../favicon/browserconfig.xml">
+    
+    <!-- Theme color variations -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)">
+</head>
+
+<body id="onload">
+  <!-- Scroll Progress Indicator -->
+
+
+    <!-- NAVBAR DESIGNING -->
+        <nav>
+        <div class="nav-first">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo"><a href="https://www.nitra.ac.in/">NITra <span id="mitra">MITra</span></a></div>
+        </div>
+        <div class="nav-end">
+            <!-- Authentication Buttons -->
+            <div class="auth-buttons">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <button id="signupBtn" class="auth-btn signup-btn" onclick="showSignupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+                
+                <!-- User Menu (hidden by default) -->
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="dropdown-item" onclick="goToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </button>
+                        <button class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </button>
+                        <button class="dropdown-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+<button id="lang-toggle">
+                à¤¹à¤¿à¤‚à¤¦à¥€
+            </button>
+            <img src="../images/moon.png" id="mode" alt="Change mode" title="change mode">
+        </div>
+    </nav>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+    <div class="main">
+        <!-- API TESTER SECTION -->
+        <section class="test-section" id="tester">
+            <div class="test-container">
+                <div class="test-card">
+                    <h1 class="test-header">
+                        <i class="fas fa-flask"></i> File Summary API Tester
+                    </h1>
+                    <p class="api-description">Test the file summarization endpoints of your Nitra Mitra backend API with our comprehensive testing suite</p>
+                </div>
+
+                <!-- Backend Status Test -->
+                <div class="test-card">
+                    <h3 class="section-title"><i class="fas fa-heartbeat"></i> Backend Status Check</h3>
+                    <div class="endpoint-badge">GET /api/status</div>
+                    <p class="api-description">Verify that your backend server is running and properly configured</p>
+                    <button onclick="testBackendStatus()" class="test-btn">
+                        <i class="fas fa-play"></i> Test Backend Status
+                    </button>
+                    <div id="statusResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- Text Summarization Test -->
+                <div class="test-card">
+                    <h3 class="section-title"><i class="fas fa-align-left"></i> Text Summarization Test</h3>
+                    <div class="endpoint-badge">POST /api/summarize/text</div>
+                    <p class="api-description">Test the text summarization endpoint with sample text or your own content</p>
+                    
+                    <textarea id="textToSummarize" class="text-area" placeholder="Enter text to summarize (or use the sample text below)">
+Machine learning is a method of data analysis that automates analytical model building. It is a branch of artificial intelligence (AI) based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention. Machine learning algorithms build a mathematical model based on training data, known as a "training set", in order to make predictions or decisions without being explicitly programmed to do so. Machine learning algorithms are used in a wide variety of applications, such as email filtering and computer vision, where it is difficult or infeasible to develop conventional algorithms to perform the needed tasks.
+
+The study of machine learning began in the 1950s and has evolved significantly over the decades. Early work in the field included the development of the perceptron by Frank Rosenblatt in 1957, which was one of the first algorithms capable of learning. Since then, the field has expanded to include various approaches such as supervised learning, unsupervised learning, and reinforcement learning.
+
+Supervised learning involves training algorithms on labeled data, where the correct answers are provided during training. This approach is commonly used for classification and regression tasks. Unsupervised learning, on the other hand, involves finding patterns in data without labeled examples. Common unsupervised learning techniques include clustering and dimensionality reduction.
+
+Reinforcement learning is a type of machine learning where an agent learns to make decisions by taking actions in an environment and receiving rewards or penalties. This approach has been particularly successful in game-playing scenarios, such as chess and Go, where AI systems have achieved superhuman performance.
+                    </textarea>
+                    
+                    <button onclick="testTextSummarization()" class="test-btn" id="textSummarizeBtn">
+                        <i class="fas fa-magic"></i> Summarize Text
+                    </button>
+                    <div id="textSummarizeResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- File Upload Test -->
+                <div class="test-card">
+                    <h3 class="section-title"><i class="fas fa-file-upload"></i> File Summarization Test</h3>
+                    <div class="endpoint-badge">POST /api/summarize/file</div>
+                    <p class="api-description">Upload a PDF, TXT, or MD file to test file summarization capabilities</p>
+                    
+                    <div class="file-drop-zone" id="fileDropZone" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                        <h5>Drop a file here or click to browse</h5>
+                        <p class="text-muted">Supported formats: PDF, TXT, MD (Max 50MB)</p>
+                        <input type="file" id="fileInput" style="display: none;" accept=".pdf,.txt,.md" onchange="handleFileSelect(event)">
+                    </div>
+                    
+                    <div id="selectedFile" style="display: none;" class="mt-3">
+                        <div class="alert alert-info">
+                            <i class="fas fa-file"></i> 
+                            <span id="fileName"></span> 
+                            (<span id="fileSize"></span>)
+                            <button onclick="clearFile()" class="btn btn-sm btn-outline-danger float-end">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="testFileSummarization()" class="test-btn mt-3" id="fileSummarizeBtn" disabled>
+                        <i class="fas fa-magic"></i> Summarize File
+                    </button>
+                    <div id="fileSummarizeResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <!-- Notes Enhancement Test -->
+                <div class="test-card">
+                    <h3 class="section-title"><i class="fas fa-edit"></i> Notes Enhancement Test</h3>
+                    <div class="endpoint-badge">POST /api/notes/enhance</div>
+                    <p class="api-description">Test the notes enhancement feature to improve and generate questions from your study materials</p>
+                    
+                    <textarea id="notesToEnhance" class="text-area" placeholder="Enter notes to enhance">
+Python Basics:
+- Variables: store data
+- Functions: reusable code blocks
+- Loops: for, while
+- Data types: int, str, list, dict
+- OOP: classes, objects, inheritance
+- Error handling: try/except
+- File I/O: open, read, write
+- Libraries: import, pip install
+                    </textarea>
+                    
+                    <div class="mt-2">
+                        <label for="enhanceType">Enhancement Type:</label>
+                        <select id="enhanceType" class="form-select">
+                            <option value="enhance">Enhance Notes</option>
+                            <option value="questions">Generate Questions</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="testNotesEnhancement()" class="test-btn mt-3" id="notesEnhanceBtn">
+                        <i class="fas fa-brain"></i> Enhance Notes
+                    </button>
+                    <div id="notesEnhanceResult" class="test-result" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+            <h1 class="service-heading">About API Tester</h1>
+            <p class="para">Our <span>API Testing Suite</span> is designed to help developers and users test 
+                the <span>Nitra Mitra backend services</span>. This comprehensive testing tool allows you to 
+                verify the functionality of file summarization, text processing, and notes enhancement features. 
+                Perfect for <span>development</span>, <span>debugging</span>, and <span>quality assurance</span>.</p>
+            
+            <div class="about-flex">
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h2 class="name">Comprehensive Testing</h2>
+                    <p>Test all API endpoints with detailed responses and error handling</p>
+                </div>
+                
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h2 class="name">File Processing</h2>
+                    <p>Test PDF, TXT, and MD file summarization capabilities</p>
+                </div>
+                
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2 class="name">Developer Friendly</h2>
+                    <p>Real-time testing with detailed JSON responses</p>
+                </div>
+                
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="name">Status Monitoring</h2>
+                    <p>Monitor backend health and API configuration status</p>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <h4 color="white">Total Visitors</h4>
+                <script type="text/javascript"></script>
+                <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1204905/t/13"></script>
+            </div>
+            <p></p>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section section-padding" id="contact">
+            <div class="social-media">
+                <a href="https://www.linkedin.com/in/vaibhavbabele"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/my_vlog.spot/"><i class="fa-brands fa-instagram"></i></a>
+                <a><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <h3 id="copyright"></h3>
+        </section>
+    </div>
+
+    <!-- Floating Button for Custom Meetings -->
+    <button class="floating-btn" id="myButton" onclick="toggleContainer()">Custom Meetings</button>
+    <div id="container" class="hidden">
+        <button id="createBtn" onclick="createMeeting()">Create Meeting</button>
+        <button id="joinBtn" onclick="showJoinInput()">Join Meeting</button>
+        <div id="joinMeetingDiv" class="hidden">
+            <input type="text" id="meetingId" placeholder="Enter meeting ID or URL">
+            <button onclick="joinMeeting()">Join</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="floating-button.js"></script>
+    <script src="../index.js"></script>
+    <!-- Inject modern footer -->
+    <script src="../js/footer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const BASE_URL = 'https://nitra-mitra-gssoc.vercel.app';
+        let selectedFile = null;
+
+        // Backend Status Test
+        async function testBackendStatus() {
+            const resultDiv = document.getElementById('statusResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'test-result loading';
+            resultDiv.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Checking backend status...';
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/status`);
+                const data = await response.json();
+
+                resultDiv.className = 'test-result success';
+                resultDiv.innerHTML = `
+                    <h5><i class="fas fa-check-circle"></i> Backend Status: Online</h5>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `
+                    <h5><i class="fas fa-times-circle"></i> Backend Status: Offline</h5>
+                    <p>Error: ${error.message}</p>
+                    <p>Make sure the backend server is running at https://nitra-mitra-gssoc.vercel.app</p>
+                `;
+            }
+        }
+
+        // Text Summarization Test
+        async function testTextSummarization() {
+            const text = document.getElementById('textToSummarize').value.trim();
+            const resultDiv = document.getElementById('textSummarizeResult');
+            const btn = document.getElementById('textSummarizeBtn');
+
+            if (!text) {
+                alert('Please enter some text to summarize');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Summarizing...';
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'test-result loading';
+            resultDiv.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Processing text...';
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/summarize/text`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'test-result success';
+                    resultDiv.innerHTML = `
+                        <h5><i class="fas fa-check-circle"></i> Text Summarized Successfully</h5>
+                        <div class="mt-3">
+                            <strong>Original Length:</strong> ${data.original_length} characters<br>
+                            <strong>Summary:</strong>
+                            <div class="summary-content">
+                                ${data.summary}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `
+                    <h5><i class="fas fa-times-circle"></i> Text Summarization Failed</h5>
+                    <p>Error: ${error.message}</p>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-magic"></i> Summarize Text';
+            }
+        }
+
+        // File handling
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedFile = file;
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                document.getElementById('selectedFile').style.display = 'block';
+                document.getElementById('fileSummarizeBtn').disabled = false;
+            }
+        }
+
+        function clearFile() {
+            selectedFile = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('selectedFile').style.display = 'none';
+            document.getElementById('fileSummarizeBtn').disabled = true;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // File Summarization Test
+        async function testFileSummarization() {
+            if (!selectedFile) {
+                alert('Please select a file first');
+                return;
+            }
+
+            const resultDiv = document.getElementById('fileSummarizeResult');
+            const btn = document.getElementById('fileSummarizeBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Processing...';
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'test-result loading';
+            resultDiv.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Uploading and processing file...';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+
+                const response = await fetch(`${BASE_URL}/api/summarize/file`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'test-result success';
+                    resultDiv.innerHTML = `
+                        <h5><i class="fas fa-check-circle"></i> File Summarized Successfully</h5>
+                        <div class="mt-3">
+                            <strong>File:</strong> ${data.filename}<br>
+                            <strong>Extracted Length:</strong> ${data.extracted_length} characters<br>
+                            <strong>Summary:</strong>
+                            <div class="summary-content">
+                                ${data.summary}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `
+                    <h5><i class="fas fa-times-circle"></i> File Summarization Failed</h5>
+                    <p>Error: ${error.message}</p>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-magic"></i> Summarize File';
+            }
+        }
+
+        // Notes Enhancement Test
+        async function testNotesEnhancement() {
+            const notes = document.getElementById('notesToEnhance').value.trim();
+            const type = document.getElementById('enhanceType').value;
+            const resultDiv = document.getElementById('notesEnhanceResult');
+            const btn = document.getElementById('notesEnhanceBtn');
+
+            if (!notes) {
+                alert('Please enter some notes to enhance');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Processing...';
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'test-result loading';
+            resultDiv.innerHTML = '<i class="fas fa-spinner spinner-icon"></i> Enhancing notes...';
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/notes/enhance`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ notes: notes, type: type })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'test-result success';
+                    resultDiv.innerHTML = `
+                        <h5><i class="fas fa-check-circle"></i> Notes Enhanced Successfully</h5>
+                        <div class="mt-3">
+                            <strong>Type:</strong> ${data.type}<br>
+                            <strong>Original Length:</strong> ${data.original_length} characters<br>
+                            <strong>Enhanced Notes:</strong>
+                            <div class="summary-content">
+                                ${data.enhanced_notes}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'test-result error';
+                resultDiv.innerHTML = `
+                    <h5><i class="fas fa-times-circle"></i> Notes Enhancement Failed</h5>
+                    <p>Error: ${error.message}</p>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-brain"></i> Enhance Notes';
+            }
+        }
+
+        // Drag and drop functionality
+        const dropZone = document.getElementById('fileDropZone');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type === 'application/pdf' || file.type === 'text/plain' || file.name.endsWith('.md')) {
+                    selectedFile = file;
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('selectedFile').style.display = 'block';
+                    document.getElementById('fileSummarizeBtn').disabled = false;
+                } else {
+                    alert('Please select a PDF, TXT, or MD file');
+                }
+            }
+        });
+
+        // Auto-test backend status on page load
+        window.addEventListener('load', () => {
+            setTimeout(testBackendStatus, 1000);
+        });
+    </script>
+    <!-- TEAM SECTION (standardized) -->
+    <div id="team-section"></div>
+
+    <!-- Team script (standardized) -->
+    <script src="../js/team-script.js"></script>
+    <!-- Legacy footer removed. Modern footer is injected via js/footer.js -->
+    <div data-modern-footer="true"></div>
+
+  <!-- Scroll features -->
+
+  <!-- Scroll features -->
+  <script src="../js/scroll-indicator.js"></script>
+    <!-- Floating Sidebar JavaScript -->
+    <script src="../js/sidebar.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script type="module" src="../js/firebase-config.js"></script>
+    
+    <!-- Authentication Functions -->
+    <script>
+        // Authentication modal functions
+        function showLoginModal() {
+            window.location.href = './auth.html?tab=login';
+        }
+        
+        function showSignupModal() {
+            window.location.href = './auth.html?tab=signup';
+        }
+        
+        // User menu functions
+        function goToDashboard() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './assignment-tracker.html';
+            }
+        }
+        
+        function goToProfile() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './profile.html';
+            }
+        }
+        
+        async function logout() {
+            if (window.firebase && window.firebase.authFunctions) {
+                try {
+                    await window.firebase.authFunctions.signOut();
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
+

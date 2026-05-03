@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../index.css">
+    <!-- <link rel="stylesheet" href="team.css"> -->
+  <link rel="stylesheet" href="../css/team-styles.css">
+  <script src="../js/team-script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=DM+Serif+Text:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;500;600&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    
+    
+    
+    
+    
+    
+    
+     <!-- scroll -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/scroll-indicator.css" />
+    <!-- Floating Sidebar CSS -->
+    <link rel="stylesheet" href="../css/floating-sidebar.css">
+    <!-- Enhanced Favicon System -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="16x16 32x32">
+    
+    <!-- PNG favicons for different sizes -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    
+    <!-- SVG favicon for modern browsers -->
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="384x384" href="../favicon/android-chrome-384x384.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="../favicon/safari-pinned-tab.svg" color="#4f46e5">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    
+    <!-- Microsoft Tile -->
+    <meta name="msapplication-TileImage" content="../favicon/mstile-150x150.png">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-config" content="../favicon/browserconfig.xml">
+    
+    <!-- Theme color variations -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)">
+</head>
+
+  <body id="onload">
+
+    <!-- Scroll Progress Indicator -->
+
+    <!-- NAVBAR DESIGNING -->
+        <nav>
+        <div class="nav-first">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo"><a href="https://www.nitra.ac.in/">NITra <span id="mitra">MITra</span></a></div>
+        </div>
+        <div class="nav-end">
+            <!-- Authentication Buttons -->
+            <div class="auth-buttons">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <button id="signupBtn" class="auth-btn signup-btn" onclick="showSignupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+                
+                <!-- User Menu (hidden by default) -->
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="dropdown-item" onclick="goToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </button>
+                        <button class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </button>
+                        <button class="dropdown-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+<button id="lang-toggle">
+                à¤¹à¤¿à¤‚à¤¦à¥€
+            </button>
+            <img src="../images/moon.png" id="mode" alt="Change mode" title="change mode">
+        </div>
+    </nav>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+
+    <!-- SERVICE DESIGNING -->
+    <div class="main">
+
+        <div><a></a><a></a><a></a></div>
+
+        <section class="about " id="about">
+            <h1 class="service-heading">Resources</h1>
+            <p class="para">Welcome to the Resources section of <span>Nitra Mitra</span>, the premier platform for
+                <span>Nitra Technical Campus</span> and <span>AKTU</span> students. Here, you'll find an extensive
+                collection of
+                gateway notes, college notes, and AKTU notes tailored to meet your academic needs. Whether you're
+                preparing for exams or looking for previous semester papers of AKTU, <span>Nitra Mitra</span> has
+                everything
+                you need. Designed to enhance your learning experience, <span>Nitra Mitra</span> is your go-to resource
+                hub at
+                <span>Nitra Technical Campus</span> for mastering your B.Tech journey. Explore now and excel with
+                <span>Nitra Mitra</span>!
+            </p>
+            <div class="about-flex">
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="name">College Notes</h2>
+                    <a href="subject.html" class="primary-button" id="btn">Open</a>
+                </div>
+
+                <div class="About-card">
+
+                    <div class="icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="name">Gateway oneshot</h2>
+                    <a href="gateway.html" class="primary-button" id="btn">
+                        <obj>Open</obj>
+                    </a>
+
+                </div>
+                <div class="About-card">
+
+                    <div class="icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="name">Tech Notes</h2>
+                    <a href="tech.html" class="primary-button" id="btn">
+                        <obj>Open</obj>
+                    </a>
+
+                </div>
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h2 class="name">Upload</h2>
+                    <a href="https://docs.google.com/forms/d/1rfP7q1RZYZPwqQ8bE3Y7_n2HXtK8HSB6RJOeV864p0w"
+                        class="primary-button" id="btn">Open</a>
+                </div>
+
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="name">Question Papers</h2>
+                    <a href="paper.html" class="primary-button" id="btn">Open</a>
+                </div>
+
+                <div class="About-card">
+                    <div class="icon">
+                        <i class="fas fa-file"></i>
+                    </div>
+                    <h2 class="name">Practical Files</h2>
+                    <a class="primary-button" id="btn">coming soon...</a>
+                </div>
+
+            </div>
+            <div style="text-align: center;">
+                <h4 color="white">Total Visitors</h4>
+                <script type="text/javascript"></script>
+                <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1204905/t/13"></script>
+             </div>
+
+
+        </section>
+
+        <!-- TEAM SECTION (Before Footer) -->
+  <div id="team-section"></div>
+
+    </div>
+
+    <!-- CONTACT DESIGNING  -->
+    <footer class="footer-section">
+        <div class="container">
+            <h1 class="contact-heading">Contact Us</h1>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <a href="https://wa.me/919999999999" target="_blank" class="contact-link">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Whatsapp Community</span>
+                        <p>Nitra Mitra</p>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="mailto:nitramitra@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                        <p>nitramitra@gmail.com</p>
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <a href="https://www.google.com/maps?q=Sanjay+Nagar,+Ghaziabad" target="_blank"
+                        class="contact-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Address</span>
+                        <p>Sanjay Nagar, Ghaziabad, India</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="social-media">
+                <a href="https://youtube.com/@my.vlog_spot" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/in/vaibhavbabele" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/my_vlog.spot/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <div class="footer-links">
+                <a href="./privacy.html">Privacy Policy</a> |
+                <a href="./terms.html">Terms & Conditions</a> |
+                <a href="./contact.html">Contact</a> |
+                <a href="pr-contribution/pr-contributors.html">Contributors</a>
+            </div>
+
+            <p class="copyright">
+                &copy; <span id="year"></span> 2025 Nitra Mitra. All Rights Reserved.
+            </p>
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- WEBSITE DESIGNING END -->
+
+    <script src="floating-button.js"></script>
+
+    <script src="../index.js">
+    </script>
+    <!-- Google Translate -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <script src="../language.js"></script>
+        <!-- scroll -->
+  <!-- Scroll features -->
+    <script src="../js/scroll-indicator.js"></script>
+    <!-- Floating Sidebar JavaScript -->
+    <script src="../js/sidebar.js"></script>
+    <!-- Inject modern footer -->
+    <script src="../js/footer.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script type="module" src="../js/firebase-config.js"></script>
+    
+    <!-- Authentication Functions -->
+    <script>
+        // Authentication modal functions
+        function showLoginModal() {
+            window.location.href = './auth.html?tab=login';
+        }
+        
+        function showSignupModal() {
+            window.location.href = './auth.html?tab=signup';
+        }
+        
+        // User menu functions
+        function goToDashboard() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './assignment-tracker.html';
+            }
+        }
+        
+        function goToProfile() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './profile.html';
+            }
+        }
+        
+        async function logout() {
+            if (window.firebase && window.firebase.authFunctions) {
+                try {
+                    await window.firebase.authFunctions.signOut();
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+        }
+    </script>
+</body></html>
+
+
+

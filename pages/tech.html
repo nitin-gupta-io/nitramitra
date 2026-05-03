@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="paper.css">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/team-styles.css">
+
+    <!-- Enhanced Favicon System -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="../favicon/favicon.ico" sizes="16x16 32x32">
+    
+    <!-- PNG favicons for different sizes -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    
+    <!-- SVG favicon for modern browsers -->
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="384x384" href="../favicon/android-chrome-384x384.png">
+    
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="../favicon/safari-pinned-tab.svg" color="#4f46e5">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    
+    <!-- Microsoft Tile -->
+    <meta name="msapplication-TileImage" content="../favicon/mstile-150x150.png">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-config" content="../favicon/browserconfig.xml">
+    
+    <!-- Theme color variations -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/scroll-indicator.css" />
+    <!-- Floating Sidebar CSS -->
+    <link rel="stylesheet" href="../css/floating-sidebar.css">
+    <link rel="stylesheet" href="../css/floating-sidebar.css">
+</head>
+
+<body id="onload">
+  <!-- Scroll Progress Indicator -->
+
+
+        <!-- NAVBAR DESIGNING -->
+    <nav>
+        <div class="nav-first">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="logo"><a href="https://www.nitra.ac.in/">NITra <span id="mitra">MITra</span></a></div>
+        </div>
+        <div class="nav-end">
+            <!-- Authentication Buttons -->
+            <div class="auth-buttons">
+                <button id="loginBtn" class="auth-btn login-btn" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <button id="signupBtn" class="auth-btn signup-btn" onclick="showSignupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </button>
+                
+                <!-- User Menu (hidden by default) -->
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="dropdown-item" onclick="goToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </button>
+                        <button class="dropdown-item" onclick="goToProfile()">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </button>
+                        <button class="dropdown-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+<button id="lang-toggle">
+                हिंदी
+            </button>
+            <img src="../images/moon.png" id="mode" alt="Change mode" title="change mode">
+        </div>
+    </nav>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+    <div class="main">
+<!-- ============ TECH NOTES ============ -->
+<section class="notes-section">
+  <div class="notes-header text-center mb-4">
+    <h2 class="mb-2">Tech Notes</h2>
+    <p class="text-muted">Choose a track â†’ open a topic â†’ preview or download PDFs</p>
+
+    <!-- Search -->
+    <div class="notes-search mx-auto">
+      <input id="notesSearch" type="text" class="form-control form-control-lg" placeholder="Search topics or filesâ€¦ (e.g., html, docker, react)" />
+    </div>
+  </div>
+
+  <div class="row g-4" id="notesGrid">
+    <!-- Web Development -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h3>Web Development</h3>
+            <p class="m-0">HTML, CSS, JavaScript, React</p>
+          </div>
+        </div>
+
+        <div class="topics">
+          <!-- Topic: HTML -->
+          <details class="topic" data-topic="html">
+            <summary><span >HTML</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="HTML Basics">
+                <span><i class="fa-regular fa-file-pdf"></i> HTML Basics</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/13HidQ8c3_M2BK1Q6PqdRSbHXzlHLsADy/view?usp=drive_link">
+                    Preview
+                  </button>
+                  <a class="btn btn-sm btn-primary"
+                     href="https://drive.google.com/file/d/13HidQ8c3_M2BK1Q6PqdRSbHXzlHLsADy/view?usp=drive_link"
+                     target="_blank" rel="noopener">
+                    Download
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- Topic: CSS -->
+          <details class="topic" data-topic="css">
+            <summary><span>CSS</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="CSS Flexbox Cheatsheet">
+                <span><i class="fa-regular fa-file-pdf"></i> CSS Basics </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1RuQuueZF0R3xkYsrPJZ48h90HKe4KxQu/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1RuQuueZF0R3xkYsrPJZ48h90HKe4KxQu/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="CSS Grid Quickstart">
+                <span><i class="fa-regular fa-file-pdf"></i> CSS Cheatsheet</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/ANOTHER_ID/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary"
+                     href="https://drive.google.com/uc?export=download&id=ANOTHER_ID" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- Topic: JavaScript -->
+          <details class="topic" data-topic="javascript">
+            <summary><span>JavaScript</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="JS Essentials">
+                <span><i class="fa-regular fa-file-pdf"></i> JS Essentials</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="  https://drive.google.com/file/d/1MDJf_U0nKrHbDp3KIGcs7h9btaXTEVgf/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1MDJf_U0nKrHbDp3KIGcs7h9btaXTEVgf/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gen AI / ML -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-solid fa-robot"></i></div>
+          <div>
+            <h3>Gen AI / ML</h3>
+            <p class="m-0">Prompting, NLP, Vision, MLOps</p>
+          </div>
+        </div>
+
+        <div class="topics">
+          <details class="topic" data-topic="prompting">
+            <summary><span>Prompt Engineering</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Prompt Basics">
+                <span><i class="https://drive.google.com/file/d/1Bcd7lZseLqVX0siJu_tUcOdoFEytrzwr/view?usp=drive_link"></i> Prompt Basics</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="notes/ai/prompting/basics.pdf">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1Bcd7lZseLqVX0siJu_tUcOdoFEytrzwr/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <details class="topic" data-topic="mlops">
+            <summary><span>MLOps</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="MLOps Intro">
+                <span><i class="fa-regular fa-file-pdf"></i> MLOps Intro</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1gDizt38t1KS76GBpKAynAN2q4OE8ZDSx/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1gDizt38t1KS76GBpKAynAN2q4OE8ZDSx/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+          <details class="topic" data-topic="mlops">
+            <summary><span>Fine Tuning</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="MLOps Intro">
+                <span><i class="fa-regular fa-file-pdf"></i> Instructions</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1mR-JXMsBhxkjUtYW-daLd0s0hsXZqtC_/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1mR-JXMsBhxkjUtYW-daLd0s0hsXZqtC_/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="MLOps Intro">
+                <span><i class="fa-regular fa-file-pdf"></i> Parameter efficient</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1uZVgt5nYazv8zsx2SMvyCymo9NvAOVs0/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1uZVgt5nYazv8zsx2SMvyCymo9NvAOVs0/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android Development -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-brands fa-android"></i></div>
+          <div>
+            <h3>Android Development</h3>
+            <p class="m-0">Kotlin, Jetpack, UI, Networking</p>
+          </div>
+        </div>
+
+        <div class="topics">
+        <details class="topic" data-topic="css">
+            <summary><span>Introduction</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="CSS Flexbox Cheatsheet">
+                <span><i class="fa-regular fa-file-pdf"></i> Android Intro </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1YrSGEF7A9-HsrJG6Q6rwrMQz-Nt0AMQM/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1YrSGEF7A9-HsrJG6Q6rwrMQz-Nt0AMQM/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+             
+            </ul>
+          </details>
+          <details class="topic" data-topic="css">
+            <summary><span>Activities/Layouts</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="CSS Flexbox Cheatsheet">
+                <span><i class="fa-regular fa-file-pdf"></i> Java Refresher </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/14OXd7KFOXKaa2j4-8k-FZ7u6Y6QTLbgC/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/14OXd7KFOXKaa2j4-8k-FZ7u6Y6QTLbgC/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="CSS Grid Quickstart">
+                <span><i class="fa-regular fa-file-pdf"></i> Activities</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/17NcZFB3DW0rXKX6L3ZL9gFikp7Jk007N/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary"
+                     href="https://drive.google.com/file/d/17NcZFB3DW0rXKX6L3ZL9gFikp7Jk007N/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+          <details class="topic" data-topic="css">
+            <summary><span> MultiScreen/Listviews</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="CSS Flexbox Cheatsheet">
+                <span><i class="fa-regular fa-file-pdf"></i> MultiScreen </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1CdHqVivN6bMftJH2jhn-cMIbROU_SZBp/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1CdHqVivN6bMftJH2jhn-cMIbROU_SZBp/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="CSS Grid Quickstart">
+                <span><i class="fa-regular fa-file-pdf"></i>ListViews</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1nKX4zWl4W3m96Yd3o07ysNXnjkE2o5Fa/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary"
+                     href="https://drive.google.com/file/d/1nKX4zWl4W3m96Yd3o07ysNXnjkE2o5Fa/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blockchain -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-solid fa-link"></i></div>
+          <div>
+            <h3>Blockchain</h3>
+            <p class="m-0">Solidity, Web3, Contracts</p>
+          </div>
+        </div>
+
+        <div class="topics">
+          <details class="topic" data-topic="solidity">
+            <summary><span>Blockchain Introduction</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Solidity 101">
+                <span><i class="fa-regular fa-file-pdf"></i>  introduction</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1MhqUZr8s684QiRX4GHF38JPaXep0J_c8/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1MhqUZr8s684QiRX4GHF38JPaXep0J_c8/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="Solidity 101">
+                <span><i class="fa-regular fa-file-pdf"></i> Technologies</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1l1W941Fa6p17aQ652Urwt3tmE7qUaclY/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1l1W941Fa6p17aQ652Urwt3tmE7qUaclY/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <details class="topic" data-topic="solidity">
+            <summary><span>Programming in Blockchain</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Solidity 101">
+                <span><i class="fa-regular fa-file-pdf"></i> programming</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1mSnh9fQouZ9raCC5g4JiNLgIJ_9UzyAT/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1mSnh9fQouZ9raCC5g4JiNLgIJ_9UzyAT/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+          <details class="topic" data-topic="solidity">
+            <summary><span>Public/Private</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Solidity 101">
+                <span><i class="fa-regular fa-file-pdf"></i> Public Blockchain </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1zqqIHoeAhFkNoQkJxfsW76KOUx3tKUPF/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1zqqIHoeAhFkNoQkJxfsW76KOUx3tKUPF/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+              <li class="note-item" data-title="Solidity 101">
+                <span><i class="fa-regular fa-file-pdf"></i> Private Blockchain </span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/11zGh3fmLWT3PZuNE9gavj9yZxpxGyxyD/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/11zGh3fmLWT3PZuNE9gavj9yZxpxGyxyD/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- DevOps -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-solid fa-gears"></i></div>
+          <div>
+            <h3>DevOps</h3>
+            <p class="m-0">Linux, Git, Docker, CI/CD</p>
+          </div>
+        </div>
+
+        <div class="topics">
+          <details class="topic" data-topic="docker">
+            <summary><span>Docker</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Docker Essentials">
+                <span><i class="fa-regular fa-file-pdf"></i> Docker Essentials</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1yoG1yeDfPF8ODFhaQnUhr74YoKC1TyEg/view?usp=drive_link">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1yoG1yeDfPF8ODFhaQnUhr74YoKC1TyEg/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Development -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="category-card">
+        <div class="category-head">
+          <div class="icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+          <div>
+            <h3>Game Development</h3>
+            <p class="m-0">Unity, Unreal, 2D/3D</p>
+          </div>
+        </div>
+
+        <div class="topics">
+          <details class="topic" data-topic="unity">
+            <summary><span>Unity</span> <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul class="notes-list">
+              <li class="note-item" data-title="Unity Basics">
+                <span><i class="fa-regular fa-file-pdf"></i> Unity Basics</span>
+                <div class="actions">
+                  <button class="btn btn-sm btn-outline-primary preview-btn"
+                          data-preview="https://drive.google.com/file/d/1gecf84ybtrsPdWUOKaYV6RVtKsiJnWPT/view?usp=sharing">Preview</button>
+                  <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1gecf84ybtrsPdWUOKaYV6RVtKsiJnWPT/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+      <p></p>
+    <div style="text-align: center;">
+      <h4 color="white">Total Visitors</h4>
+      <script type="text/javascript"></script>
+      <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1204905/t/13"></script>
+    </div>
+    <p></p>
+</section>
+
+
+
+    </div>
+
+  <!-- TEAM SECTION (standardized) -->
+  <div id="team-section"></div>
+
+  <script src="../js/team-script.js"></script>
+    
+    <!-- Legacy footer removed. Modern footer is injected via js/footer.js -->
+
+<!-- WEBSITE DESIGNING END -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+
+    var Typed = new Typed(".greeting", {
+
+        strings: ["Welcome!! nitra students"],
+        typeSpeed: 150,
+        backspeed: 150,
+        loop: true,
+        showCursor: false
+    })
+
+
+</script>
+<script src="../index.js">
+</script>
+<!-- Google Translate -->
+<div id="google_translate_element" style="display:none;"></div>
+
+<script src="../language.js"></script>
+<!-- PDF Preview Modal -->
+<div class="modal fade" id="pdfPreviewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-regular fa-file-pdf me-2"></i>Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <!-- Default iframe; will swap src dynamically -->
+        <iframe id="pdfFrame" src="" style="width:100%; height:80vh; border:0;" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="tech.js"></script>
+
+  <!-- Scroll features -->
+
+  <!-- Scroll features -->
+  <script src="../js/scroll-indicator.js"></script>
+    <!-- Floating Sidebar JavaScript -->
+    <script src="../js/sidebar.js"></script>
+  <!-- Inject modern footer -->
+  <script src="../js/footer.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script type="module" src="../js/firebase-config.js"></script>
+    
+    <!-- Authentication Functions -->
+    <script>
+        // Authentication modal functions
+        function showLoginModal() {
+            window.location.href = './auth.html?tab=login';
+        }
+        
+        function showSignupModal() {
+            window.location.href = './auth.html?tab=signup';
+        }
+        
+        // User menu functions
+        function goToDashboard() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './assignment-tracker.html';
+            }
+        }
+        
+        function goToProfile() {
+            if (window.utils && window.utils.requireAuth()) {
+                window.location.href = './profile.html';
+            }
+        }
+        
+        async function logout() {
+            if (window.firebase && window.firebase.authFunctions) {
+                try {
+                    await window.firebase.authFunctions.signOut();
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
+
+
